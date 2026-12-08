@@ -73,12 +73,11 @@ Pages never call `db.ts` directly. They use the cached functions in `src/lib/dat
 
 ## Editing db.json by hand
 
-1. Stop the server.
-2. Back up the file.
-3. Edit it, keeping the JSON valid.
-4. Start the server again. The cached data is rebuilt from the file on start.
+1. Back up the file.
+2. Edit it, keeping the JSON valid.
+3. Make the site pick up the change. Either do any small admin action (add and then delete a test course), which clears the `library` cache, or restart the server **and** run a fresh `npm run build`.
 
-Editing while the server runs works on disk, but the site keeps showing cached data until an admin action clears the cache or the server restarts.
+Why step 3 matters: pages like `/` and `/colleges` are prerendered and cached until the `library` tag is cleared. A plain restart can keep serving the old prerendered pages, and the dashboard is the reliable way to clear the cache.
 
 ## Backups
 
@@ -88,7 +87,7 @@ Copy the whole data folder, `db.json` and `uploads/` **together**, because the r
 tar czf kusasa-backup-$(date +%F).tar.gz storage/
 ```
 
-To restore, stop the server, replace the folder with the backup, and start the server again.
+To restore, stop the server, replace the folder with the backup, run `npm run build` and start the server again. The rebuild makes sure no prerendered page still shows the old data.
 
 Do this at least weekly during upload season, and keep a copy off the server.
 

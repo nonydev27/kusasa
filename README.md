@@ -13,6 +13,10 @@ Kusasa is the first plank of **Sebastian Egeh's agenda for SRC President**.
 - **The Agenda** at `/agenda`: the campaign manifesto, edited in `src/content/agenda.ts`
 - Motion throughout: scroll-pinned horizontal sections, draggable rails, marquees and slide-in page transitions
 
+## Documentation
+
+Everything is documented in [`docs/`](docs/README.md): admin guide for course reps, content editing, architecture, data and storage, design system, deployment, security and troubleshooting.
+
 ## Run it
 
 ```bash

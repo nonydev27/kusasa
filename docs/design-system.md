@@ -36,7 +36,7 @@ Patterns that repeat:
 
 ## Motion components
 
-All in `src/components/motion/`. They respect the system "reduce motion" setting through `globals.css`.
+All in `src/components/motion/`. They respect the system "reduce motion" setting: CSS animations through `globals.css`, Motion animations through `MotionProvider` (`reducedMotion="user"`) in `layout.tsx`.
 
 ### `HorizontalScroll`
 
