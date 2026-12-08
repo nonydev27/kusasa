@@ -10,7 +10,7 @@ import type { Database } from "./types";
  * `<dataDir>/db.json`, uploaded files in `<dataDir>/uploads/`.
  * Point KUSASA_DATA_DIR at a persistent volume in production.
  */
-export const DATA_DIR = path.resolve(process.env.KUSASA_DATA_DIR ?? path.join(process.cwd(), "storage"));
+export const DATA_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.KUSASA_DATA_DIR ?? path.join(process.cwd(), "storage"));
 export const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 

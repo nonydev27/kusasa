@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kusasa
 
-## Getting Started
+**Every course. Every past question.** A free academic library for every student on campus: search any college, department or course and download past questions, lecture notes, slides and solutions.
 
-First, run the development server:
+Kusasa is the first plank of **Sebastian Egeh's agenda for SRC President**.
+
+## Features
+
+- **Browse**: colleges → departments → courses (grouped by level) → files
+- **Instant search** across course codes, titles, departments and files (`coe252` finds `COE 252`)
+- **One-tap downloads** with download counts
+- **Admin** at `/admin`: drag-and-drop multi-file upload (type and year guessed from the filename), library manager, add or delete courses and departments
+- **The Agenda** at `/agenda`: the campaign manifesto, edited in `src/content/agenda.ts`
+- Motion throughout: scroll-pinned horizontal sections, draggable rails, marquees and slide-in page transitions
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then set ADMIN_PASSWORD and ADMIN_SECRET
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`ADMIN_SECRET` must be at least 16 characters. Generate one with `openssl rand -base64 32`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where data lives
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The catalog and file metadata live in `storage/db.json`. Uploaded files go in `storage/uploads/`. Both are created on first run from the starter catalog in `src/lib/seed.ts`, and both are git-ignored.
 
-## Learn More
+In production, set `KUSASA_DATA_DIR` to a persistent disk, for example on a VPS, Railway or Render with a volume. Serverless hosts such as Vercel have no persistent disk, so uploads would be lost there without moving storage to something like Supabase or S3.
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, Motion, Lucide icons.
