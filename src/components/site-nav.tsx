@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { Logo } from "./logo";
 
 const links = [
@@ -18,6 +18,7 @@ export function SiteNav() {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -70,7 +71,53 @@ export function SiteNav() {
           <Search className="size-4" />
           <span className="hidden sm:inline">Find a course</span>
         </Link>
+        <button
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setOpen(true)}
+          className="ml-2 grid size-9 place-items-center rounded-full border border-white/15 md:hidden"
+        >
+          <Menu className="size-4" />
+        </button>
       </nav>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-50 flex flex-col bg-gold p-6 text-ink md:hidden"
+          >
+            <div className="flex items-center justify-between">
+              <Logo />
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                className="grid size-10 place-items-center rounded-full bg-ink text-paper"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <ul className="mt-auto space-y-2">
+              {[{ href: "/", label: "Home" }, ...links].map((l, i) => (
+                <motion.li
+                  key={l.href}
+                  initial={{ x: 60, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.15 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link href={l.href} onClick={() => setOpen(false)} className="font-display text-6xl leading-tight">
+                    {l.label}
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <p className="mt-10 font-mono text-xs uppercase tracking-widest text-ink/60">Sebastian Egeh · SRC President</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
