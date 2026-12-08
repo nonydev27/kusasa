@@ -61,8 +61,8 @@ export default async function Home() {
               <SplitWords text="prepared." delay={0.32} />
             </em>
           </h1>
-          <div className="mt-10 grid items-end gap-10 md:grid-cols-[1.3fr_1fr]">
-            <Reveal from="left" delay={0.4}>
+          <div className="mt-10 grid grid-cols-1 items-end gap-10 md:grid-cols-[1.3fr_1fr]">
+            <Reveal from="left" delay={0.4} className="min-w-0">
               <SearchBox />
             </Reveal>
             <Reveal from="right" delay={0.5}>

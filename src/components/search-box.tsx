@@ -39,7 +39,7 @@ export function SearchBox({
         type="submit"
         className="inline-flex shrink-0 items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-gold"
       >
-        Search <ArrowRight className="size-4" />
+        <span className="hidden sm:inline">Search</span> <ArrowRight className="size-4" />
       </button>
     </form>
   );
