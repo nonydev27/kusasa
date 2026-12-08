@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { MotionProvider } from "@/components/motion-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <body className="grain flex min-h-full flex-col bg-ink text-paper">
+        <MotionProvider>
         <Suspense>
           <SiteNav />
         </Suspense>
@@ -45,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <SiteFooter />
         </Suspense>
+        </MotionProvider>
       </body>
     </html>
   );
