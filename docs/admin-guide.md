@@ -49,7 +49,7 @@ Kusasa guesses the type and year from the filename, so naming files well saves t
 | `book`, `textbook`, `manual` | Textbooks |
 | anything else | Past Questions |
 
-A year between 1900 and 2099 in the name (e.g. `2023`) fills the Year box.
+A four-digit year in the name (e.g. `2023`) fills the Year box. Years before 1951 are ignored.
 
 Example: `COE252_past_questions_2023.pdf` is guessed as **Past Questions, 2023**.
 
