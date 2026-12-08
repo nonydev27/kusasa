@@ -26,7 +26,11 @@ export async function getLibrary(): Promise<Library> {
     departments: db.departments,
     courses: [...db.courses].sort((a, b) => a.level - b.level || a.code.localeCompare(b.code)),
     resources: db.resources
-      .map(({ storedName: _s, ...r }) => r)
+      .map((r) => {
+        const { storedName, ...rest } = r;
+        void storedName;
+        return rest;
+      })
       .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.createdAt.localeCompare(a.createdAt)),
   };
 }
